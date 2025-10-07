@@ -1,38 +1,389 @@
-.App {
-  text-align: center;
+/* === DESIGN RESTORE OVERRIDES === */
+
+/* Green marketing nav */
+.navbar {
+  background: #115e59;              /* deep teal-green */
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+.navbar .nav-brand { color: #fff; }
+.navbar .nav-links { display: flex; gap: 22px; }
+.navbar .nav-links .nav-link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s ease, transform .08s ease, color .2s ease;
+}
+.navbar .nav-links .nav-link:hover { background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+.navbar .nav-links .nav-link.current {
+  background: #fff;
+  color: #115e59;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Right-side CTAs */
+.navbar .nav-ctas .btn.nav-outline {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+.navbar .nav-ctas .btn.nav-outline:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+.navbar .nav-ctas .btn.nav-solid {
+  background: #0b1220;
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 10px 16px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* App top tabs (Assistant / Profile / Score / Answers) */
+.app-tabs { position: sticky; top: 64px; z-index: 8; }
+.app-tabs-inner {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  background: #115e59;
+  color: #fff;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+.app-tabs-inner .app-tab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .08s ease;
+}
+.app-tabs-inner .app-tab:hover { background: rgba(255,255,255,.08); transform: translateY(-1px); }
+.app-tabs-inner .app-tab.current {
+  background: #fff;
+  color: #115e59;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+
+
+/* ====== Creative Landing Styles ====== */
+.center { text-align: center; }
+
+/* HERO PRO */
+.hero-pro { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; align-items: center; }
+.hero-pro-left .hero-title { font-size: 44px; line-height: 1.1; margin: 6px 0 10px; }
+.hero-actions { display: flex; gap: 10px; margin-top: 8px; }
+.hero-pro-right .hero-illustration.pro { width: 100%; height: 260px; border-radius: 14px; overflow: hidden; }
+
+/* PROBLEM GRID */
+.section-title { text-align: center; font-size: 32px; margin: 6px 0 4px; }
+.problem-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.problem-card .underline-title { font-weight: 800; margin-bottom: 8px; position: relative; }
+.problem-card .underline-title::after {
+  content: ""; display: block; width: 36px; height: 3px; margin-top: 6px; background: #115e59; border-radius: 6px;
+}
+
+/* STEPS */
+.steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.step-card { position: relative; padding-left: 14px; }
+.badge-number {
+  position: absolute; top: -10px; left: -10px; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: #115e59; color: #fff; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+
+/* FEATURES */
+.feature-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+.feature-card .pill { display: inline-block; margin-bottom: 8px; }
+
+/* CTA BANNER */
+.cta-banner { margin: 28px 0; }
+.cta-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #0f4f49; color: #fff; padding: 20px; border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.cta-actions { display: flex; gap: 10px; }
+.cta-inner .btn.secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+.cta-inner .btn.secondary:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+
+/* FOOTER */
+.site-footer { background: #0e3f3a; color: #e6f4f1; margin-top: 30px; }
+.footer-grid { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 20px; padding: 24px 0; }
+.footer-col h4 { margin: 0 0 8px; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; }
+.footer-col li { margin: 6px 0; }
+.footer-col a { color: #e6f4f1; text-decoration: none; }
+.footer-col a:hover { text-decoration: underline; }
+.socials { display: flex; gap: 10px; margin-top: 6px; }
+.social-btn {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff;
+}
+.social-btn:hover { background: rgba(255,255,255,.16); }
+.footnote { text-align: center; padding: 12px; font-size: 12px; border-top: 1px solid rgba(255,255,255,.1); }
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .hero-pro { grid-template-columns: 1fr; }
+  .problem-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .feature-grid, .problem-grid, .steps-grid { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+
+
+/* ================================
+   SPACING / READABILITY UPGRADE
+   (place at the very end of App.css)
+   ================================ */
+
+/* Container + global text rhythm */
+.container { max-width: 1160px; padding: 36px 28px; }
+body { line-height: 1.55; }
+
+/* Hero */
+.hero-pro { margin-top: 20px; grid-template-columns: 1.1fr .9fr; gap: 28px; }
+.hero-pro.card { padding: 26px; }
+.hero-pro-left .hero-title { font-size: 48px; line-height: 1.12; margin: 8px 0 14px; letter-spacing: .2px; }
+.hero-sub { font-size: 18px; color: var(--muted); }
+.hero-actions { margin-top: 16px; gap: 12px; }
+.hero-pro-right .hero-illustration.pro { height: 280px; border-radius: 16px; }
+
+/* Section rhythm */
+.section { margin-top: 56px; }
+.section-title { margin: 8px 0 10px; font-size: 36px; }
+.help.center { margin: 6px 0 22px; }
+
+/* Problem cards */
+.problem-grid { gap: 24px; }
+.problem-card { padding: 18px; min-height: 148px; }
+
+/* Steps */
+.steps-grid { gap: 24px; }
+.step-card { padding: 18px; }
+.badge-number { top: -12px; left: -12px; }
+
+/* Features */
+.feature-grid { gap: 24px; }
+.feature-card { padding: 18px; }
+
+/* CTA banner */
+.cta-banner { margin: 44px 0; }
+.cta-inner { padding: 24px 26px; border-radius: 18px; }
+.cta-actions { gap: 12px; }
+
+/* Navbar spacing (keep your colors) */
+.navbar { min-height: 64px; padding: 12px 24px; }
+.navbar .nav-links { gap: 28px; }
+
+/* Cards: slightly roomier everywhere without touching widget sizing */
+.card { padding: 20px; }
+
+/* Responsive tune-ups */
+@media (max-width: 1000px) {
+  .container { padding: 28px 20px; }
+  .hero-pro { grid-template-columns: 1fr; gap: 20px; }
+  .hero-pro.card { padding: 22px; }
+  .section { margin-top: 44px; }
+  .section-title { font-size: 30px; }
+}
+@media (max-width: 560px) {
+  .container { padding: 22px 16px; }
+  .hero-pro-left .hero-title { font-size: 36px; }
+  .hero-sub { font-size: 16px; }
+  .problem-grid, .steps-grid, .feature-grid { gap: 18px; }
+  .card { padding: 16px; }
+}
+
+
+
+
+
+
+/* === NAV: push links to the right === */
+.navbar {
+  /* brand | flexible spacer | CTAs */
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* the links live in the middle column — align them to the far right */
+.nav-links {
+  justify-content: flex-end;     /* right-align the row of links */
+  gap: 28px;                     /* a little extra breathing room */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* keep the right-side buttons tight to the edge */
+.nav-ctas { margin-left: 14px; }
+
+/* optional: prevent the brand from shrinking */
+.nav-left { min-width: max-content; }
+
+/* mobile: keep previous behavior (hide the link row) */
+@media (max-width: 900px) {
+  .navbar { grid-template-columns: auto 1fr; }
+  .nav-links { display: none; }
 }
+
+
+
+
+/* === Contact page layout === */
+.contact-card { max-width: 860px; margin: 24px auto; padding: 28px; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-grid .full { grid-column: 1 / -1; }
+.form-actions { display: flex; gap: 12px; justify-content: center; margin-top: 6px; }
+.contact-success { max-width: 760px; margin: 32px auto; text-align: center; padding: 28px; }
+
+/* nicer inputs on contact page */
+.contact-grid .input { height: 44px; }
+.contact-grid textarea.input { height: auto; }
+
+/* responsive */
+@media (max-width: 700px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+
+
+/* ===== Pricing page ===== */
+.pricing-page .pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.plan-card { position: relative; padding: 18px; }
+.plan-popular { border: 2px solid #67e8f9; box-shadow: 0 6px 22px rgba(0,0,0,.08); }
+.plan-ribbon {
+  position: absolute; top: -12px; right: 14px;
+  background: #06b6d4; color: #fff; font-weight: 800; font-size: 12px;
+  padding: 4px 8px; border-radius: 999px;
+}
+.plan-head { margin-bottom: 10px; }
+.plan-name { font-weight: 800; font-size: 20px; }
+.plan-tag { color: var(--muted); margin-top: 2px; }
+.plan-list { list-style: none; padding: 0; margin: 12px 0 14px; display: grid; gap: 6px; }
+.plan-cta { width: 100%; }
+
+/* responsive */
+@media (max-width: 1000px) {
+  .pricing-page .pricing-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .pricing-page .pricing-grid { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+
+/* === App header layout + pill styling (match home navbar) === */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+.brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+/* Pills */
+.header .header-actions .btn { border-radius: 999px; font-weight: 700; padding: 10px 16px; transition: transform .08s ease, background .2s ease, border-color .2s; }
+
+.header .header-actions .btn.nav-outline {
+  background: transparent;
+  color: #0b1220;
+  border: 1.5px solid rgba(17,24,39,.25);
+}
+.header .header-actions .btn.nav-outline:hover {
+  border-color: #0b1220;
+  background: rgba(17,24,39,.05);
+  transform: translateY(-1px);
+}
+
+.header .header-actions .btn.nav-solid {
+  background: #0b1220;
+  color: #fff;
+  border: 1px solid transparent;
+}
+.header .header-actions .btn.nav-solid:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+/* badge to look like a pill too */
+.header .badge.pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(17,24,39,.06);
+  border: 1px solid rgba(17,24,39,.12);
+  color: #0b1220;
+  font-weight: 600;
+}
+
+/* small screens */
+@media (max-width: 700px) {
+  .brand .brand-title { font-size: 20px; }
+  .header-actions { gap: 8px; }
+  .header .header-actions .btn { padding: 8px 12px; }
+  .header .badge.pill { display: none; } /* optional: hide Alpha on mobile */
+}
+
+
+
+
+/* ===== Job Center ===== */
+.seg-wrap { display: grid; place-items: center; margin: 8px 0 14px; }
+.seg {
+  display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px;
+  background: #d7efe2; /* soft green tint like your nav */
+  border: 2px solid rgba(0,0,0,.12);
+}
+.seg-btn {
+  appearance: none; border: 0; cursor: pointer; border-radius: 999px;
+  padding: 10px 16px; font-weight: 800; background: transparent;
+}
+.seg-btn.is-active {
+  background: #0b7a66; color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.12), inset 0 0 0 2px rgba(255,255,255,.3);
+}
+
+.tool-card { max-width: 640px; margin: 14px auto 24px; }
+.tool-title { font-size: 32px; font-weight: 900; margin: 0 0 10px; }
+.tool-title.center { text-align: center; }
+.tool-form { display: grid; gap: 14px; }
+.tool-form .input { height: 44px; }
+.hint { opacity: .6; font-weight: 600; margin-left: 6px; }
+
+.freq-row { display: flex; gap: 18px; margin-top: 6px; }
+.radio { display: inline-flex; align-items: center; gap: 8px; }
+.tool-cta { min-width: 140px; border-radius: 999px; }
+
+.tool-block { margin-top: 18px; }
+.tool-block h3 { margin: 0 0 6px; }
+
+.dash-table { margin-top: 12px; }
+.dash-head {
+  display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr .8fr .8fr; gap: 8px;
+  padding: 8px; border-radius: 999px; background: rgba(0,0,0,.06); font-weight: 800;
+}
+.dash-empty { text-align: center; padding: 18px; }
